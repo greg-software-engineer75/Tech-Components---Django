@@ -43,9 +43,7 @@ def edit_component(request, component_id):
             form.save()
             return redirect('components:list_components')
 
-    else:
-        form = ComponentForm(instance=component)
-
+    form = ComponentForm(instance=component)
     return render(request, 'edit_components.html', {'form': form})
 
 @login_required
