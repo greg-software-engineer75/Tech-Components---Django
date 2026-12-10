@@ -11,25 +11,32 @@
         {% for component in page_obj %}
             <li>
                 <div class="components-card">
-                    <p>---------------------------------------------------------</p>
                     <strong>Nome:</strong> {{ component.name }}<br>
                     <strong>Marca:</strong> {{ component.brand }}<br>
                     <strong>Descrição:</strong> {{ component.description|default:"-----" }}<br>
                     <strong>Preço:</strong> {{ component.price }}<br>
-                    <strong>Cadastrado por:</strong> {{ component.user }}<br>
+                    <strong>Cadastrado por:</strong> {{ component.user }}
                 </div>
 
                 <div class="component-actions">
-                    <br><form method="GET" action="{% url 'components:edit_component' component.id %}">
-                        <button type="submit">Editar</button>
+                    <form method="GET" action="{% url 'components:edit_component' component.id %}">
+                        <button type="submit" class="button-edit">Editar</button>
                     </form>
 
-                    <br><form action="{% url 'components:delete_component' component.id %}" method="POST" onsubmit="return confirm('Deseja excluir este componente?');">
-                        {% csrf_token %}
-                        <button type="submit">Excluir</button>
-                    </form>
+                    <button type="button" class="button-delete" onclick="document.getElementById('confirma-{{ component.id }}').showModal()">Excluir</button>
+
+                    
                 </div>
             </li>
+
+       <dialog id="confirma-{{ component.id }}">
+            <form action="{% url 'components:delete_component' component.id %}" method="POST">
+                {% csrf_token %}
+                <p>Tem certeza que deseja excluir o componente "{{ component.name }}"?</p>
+                <button type="button" onclick="this.closest('dialog').close()">Cancelar</button>
+                <button type="submit" class="button-delete">Excluir</button>
+            </form>
+        </dialog>
         {% empty %}
         <li>Nenhum component encontrado.</li>
         {% endfor %}
