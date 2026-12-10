@@ -30,8 +30,10 @@ COPY --from=builder /install /usr/local
 
 COPY . .
 
+RUN chown -R appuser:appuser /app
+
 USER appuser
 
 EXPOSE 8000
 
-CMD ["gunicorn", "--bind", "0.0.0.0:8000", "tech_components.wsgi:application"]
+CMD ["gunicorn", "--bind", "0.0.0.0:8000", "tech_components_django.wsgi:application"]
