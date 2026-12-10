@@ -2,7 +2,7 @@ name: CD - Empacotamento (Artefato)
 
 on:
   workflow_run:
-    workflows: ["ci"]
+    workflows: ["Django CI"]
     types:
       - completed
     branches:
@@ -32,7 +32,7 @@ jobs:
 
       - name: Salvar a imagem Docker como arquivo .tar
         run: |
-          docker save tech-components:latest -o ${{ runner.temp }}/tech-components-django-image.tar
+          docker save tech-components-django:latest -o ${{ runner.temp }}/tech-components-django-image.tar
 
       - name: Fazer upload do artefato (Imagem Docker)
         uses: actions/upload-artifact@v4
