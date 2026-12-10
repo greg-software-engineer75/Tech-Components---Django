@@ -18,13 +18,13 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Configurar Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
 
       - name: Construir a imagem Docker
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
-          file: .Dockerfile
+          file: ./Dockerfile
           load: true
           tags: tech-components-django:latest
           cache-from: type=gha
@@ -35,7 +35,7 @@ jobs:
           docker save tech-components-django:latest -o ${{ runner.temp }}/tech-components-django-image.tar
 
       - name: Fazer upload do artefato (Imagem Docker)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: tech-components-django-image
           path: ${{ runner.temp }}/tech-components-django-image.tar
