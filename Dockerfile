@@ -32,6 +32,8 @@ COPY . .
 
 RUN chown -R appuser:appuser /app
 
+RUN python manage.py collectstatic --noinput   # ← adicione esta linha
+
 USER appuser
 
 EXPOSE 8000
