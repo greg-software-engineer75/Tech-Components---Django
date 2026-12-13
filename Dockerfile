@@ -32,7 +32,7 @@ COPY . .
 
 RUN chown -R appuser:appuser /app
 
-RUN python manage.py collectstatic --noinput -v 3
+RUN SECRET_KEY=chave-imaginaria-para-build python manage.py collectstatic --noinput
 
 USER appuser
 
