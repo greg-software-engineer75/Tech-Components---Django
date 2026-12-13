@@ -32,7 +32,7 @@ COPY . .
 
 RUN chown -R appuser:appuser /app
 
-RUN python manage.py collectstatic --noinput
+RUN python manage.py collectstatic --noinput -v 3
 
 USER appuser
 
