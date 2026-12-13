@@ -1,6 +1,8 @@
 :root {
     --cor-principal: #622fe3;
     --cor-principal-escura: #422487;
+    --cor-botao-de-delete: #d51313;
+    --cor-botao-de-delete-escura: #910707;
     --cor-texto: #ffffff;
     --cor-fundo-card: rgba(20, 15, 40, 0.75);
     --cor-borda: rgba(98, 47, 227, 0.35);
@@ -162,6 +164,75 @@ button:active,
 input[type="submit"]:active {
     transform: translateY(0);
     box-shadow: 0 4px 12px rgba(98, 47, 227, 0.4);
+}
+
+.button-delete {
+    background: linear-gradient(135deg, var(--cor-botao-de-delete) 0%, var(--cor-botao-de-delete-escura) 100%);
+    box-shadow: 0 6px 20px rgba(213, 19, 19, 0.4);
+}
+.button-delete:hover {
+    filter: brightness(1.15);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(213, 19, 19, 0.6);
+}
+
+.button-delete:active {
+    box-shadow: 0 4px 12px rgba(213, 19, 19, 0.4);
+}
+
+.component-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    max-width: 1300px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.component-list li {
+    background: var(--cor-fundo-card);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.components-card {
+    display: block;
+    background: none;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+}
+
+.component-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.component-actions form {
+    background: none;
+    border: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    padding: 0;
+    margin: 0;
+    width: auto;
+    max-width: none;
+}
+
+dialog {
+    background: transparent;
+    border: none;
+    padding: 0;
 }
 
 ::-webkit-scrollbar {
