@@ -8,7 +8,7 @@ from ..models import Component
 class LoginTestCase(TestCase):
 
     def setUp(self):
-        self.clientTest = User.objects.create_user(username = "testuser", password= " senha123")
+        self.clientTest = User.objects.create_user(username = "testuser", password= " senha1234")
         self.componentTest = Component.objects.create(name = "Test Component", brand = "Test Brand", price = 100.00, user = self.clientTest)
 
     def test_login_to_continue_list(self):
